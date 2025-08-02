@@ -1,0 +1,310 @@
+/* Enhanced & Interactive Styles */
+
+:root {
+  --bg: #f7f8fc;
+  --text: #222831;
+  --card: #ffffff;
+  --button: #00adb5;
+  --button-text: #ffffff;
+  --border: #eeeeee;
+  --highlight: #393e46;
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #eeeeee;
+  --card: #1e1e1e;
+  --button: #00fff5;
+  --button-text: #000;
+  --border: #333;
+  --highlight: #00fff5;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.app {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: var(--highlight);
+  letter-spacing: 1px;
+}
+
+button {
+  background: var(--button);
+  color: var(--button-text);
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  background: var(--highlight);
+  color: var(--bg);
+}
+
+main {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.calculator {
+  background: var(--card);
+  color: var(--text);
+  padding: 1.8rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  border: 1px solid var(--border);
+  transition: transform 0.4s ease;
+  position: relative;
+  height: auto;
+}
+
+.calculator:hover {
+  transform: translateY(-5px);
+  border-color: var(--highlight);
+}
+
+.calculator h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--highlight);
+}
+
+input, select {
+  width: 100%;
+  padding: 0.75rem;
+  margin: 0.6rem 0;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text);
+  background-color: transparent; 
+  border-color: var(--border);
+  transition: border 0.3s ease, background 0.3s ease;
+}
+
+input:focus, select:focus {
+  border-color: var(--highlight);
+  outline: none;
+  background: rgba(255, 255, 255, 1);
+}
+
+.result {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 0.5s ease forwards;
+  color: var(--highlight);
+  text-align: center;
+  background: rgba(0, 173, 181, 0.1);
+  padding: 0.8rem;
+  border-radius: 10px;
+}
+
+/* Animation */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth transitions */
+input, select, button, .calculator {
+  transition: all 0.3s ease;
+}
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.4rem;
+  background: var(--button);
+  border-radius: 50%;
+  transition: background 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.1);
+  background: var(--highlight);
+}
+
+.theme-toggle .icon {
+  transition: transform 0.4s ease;
+}
+.row-2-grid {
+  display: flex;
+  gap: 1.5rem; /* Adds horizontal space only */
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.row-2-grid .calculator {
+  flex: 1 1 300px; /* Responsive width */
+}
+.currency-chart-container {
+  margin-top: 1rem;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.currency-chart-container canvas {
+  width: 100% !important;
+  max-width: 500px;
+  height: auto !important;
+  margin: auto;
+}
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D'10'%20height%3D'6'%20viewBox%3D'0%200%2010%206'%20fill%3D'none'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cpath%20d%3D'M1%201L5%205L9%201'%20stroke%3D'%23666'%20stroke-width%3D'1.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 10px;
+  padding-right: 2rem;
+}
+/* Ensure BMI and TimeZone calculators take full width */
+#bmiCard,
+#timezoneCard {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+/* BMI chart spacing fix */
+.bmi-chart-container {
+  margin-top: 1rem;
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.bmi-chart-container canvas {
+  width: 100% !important;
+  max-width: 500px;
+  height: auto !important;
+  display: block;
+  margin: 1rem auto;
+}
+
+/* Fix alignment between calculator cards */
+.calculator:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+/* Responsive layout fix for small screens */
+@media (max-width: 768px) {
+  .row-2-grid {
+    flex-direction: column;
+  }
+  .row-2-grid .calculator {
+    flex: 1 1 100%;
+  }
+}
+/* 🌓 Dark mode input & select field fix */
+body.dark input,
+body.dark select {
+  background: #2a2a2a;
+  color: #ffffff;
+  border-color: #444;
+}
+
+body.dark input::placeholder {
+  color: #bbbbbb;
+}
+/* Unit converter specific enhancements */
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.75rem;
+  margin: 0.4rem 0 1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text);
+  transition: border 0.3s ease, background 0.3s ease;
+}
+
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--highlight);
+  outline: none;
+  background: rgba(255, 255, 255, 1);
+}
+/* Already covered by existing CSS */
+.result#calorieResult {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--highlight);
+}
+body.dark option {
+  background: #2a2a2a;
+  color: #ffffff;
+}
+/* ✅ Fix all calculators in dark mode */
+body.dark .calculator,
+body.dark .calculator * {
+  color: var(--text);
+}
+
+body.dark .calculator input,
+body.dark .calculator select {
+  background: #2a2a2a;
+  color: #ffffff;
+  border-color: #444;
+}
+
+body.dark .calculator option {
+  background: #2a2a2a;
+  color: #ffffff;
+}
+
+body.dark input::placeholder {
+  color: #bbbbbb;
+}
+/* 🌓 In dark mode, make button text black */
+body.dark button {
+  color: #000 !important;
+}

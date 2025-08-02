@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multi Calculator App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Multi Calculator App</h1>
+      <button id="darkModeToggle" class="theme-toggle">
+        <span class="icon" id="themeIcon">🌙</span>
+      </button>
+    </header>
+
+    <main>
+
+      <!-- 📊 Standard & Currency Calculators side-by-side -->
+      <div class="row-2-grid">
+        <!-- Standard Calculator -->
+        <section class="calculator">
+          <h2>🧮 Standard Calculator</h2>
+          <input type="text" id="calcInput" placeholder="e.g. 12 + 7 / 3" />
+          <button onclick="calculate()">Calculate</button>
+          <div class="result" id="calcResult"></div>
+        </section>
+
+        <!-- Currency Converter (with chart inside) -->
+        <section class="calculator">
+          <h2>💱 Currency Converter</h2>
+          <input type="number" id="amount" placeholder="Amount in INR" />
+          <select id="currency">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+          </select>
+          <button onclick="convertCurrency()">Convert</button>
+          <div class="result" id="currencyResult"></div>
+
+          <!-- Chart inside same card -->
+          <div class="currency-chart-container">
+            <canvas id="currencyChart"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- 💪 BMI Calculator -->
+      <section class="calculator" id="bmiCard">
+        <h2>💪 BMI Calculator</h2>
+        <input type="number" id="weight" placeholder="Weight (kg)" />
+        <input type="number" id="height" placeholder="Height (cm)" />
+        <button onclick="calculateBMI()">Calculate BMI</button>
+        <div class="result" id="bmiResult"></div>
+
+        <div class="bmi-chart-container">
+          <canvas id="bmiChart"></canvas>
+          <button onclick="downloadBMIChart()">📸 Download Chart</button>
+        </div>
+      </section>
+
+     <!-- ✅ UNIT CONVERTER + TIME ZONE CONVERTER SIDE-BY-SIDE -->
+<div class="row-2-grid">
+  <!-- ⚖️ Unit Converter -->
+  <section class="calculator">
+    <h2>⚖️ Unit Converter</h2>
+
+    <label for="measurement">Measurement Type</label>
+    <select id="measurement" onchange="populateUnits()">
+      <option value="">-- Select Type --</option>
+      <option value="length">Length</option>
+      <option value="weight">Weight</option>
+      <option value="temperature">Temperature</option>
+      <option value="time">Time</option>
+    </select>
+
+    <label for="inputValue">Enter Value</label>
+    <input type="number" id="inputValue" placeholder="e.g. 100" />
+
+    <label for="fromUnit">From Unit</label>
+    <select id="fromUnit"></select>
+
+    <label for="toUnit">To Unit</label>
+    <select id="toUnit"></select>
+
+    <button onclick="convertUnit()">Convert</button>
+    <div class="result" id="unitResult"></div>
+  </section>
+
+  <!-- 🌍 Time Zone Converter -->
+  <section class="calculator">
+    <h2>🌍 Time Zone Converter</h2>
+
+    <label for="sourceTime">Select Time:</label>
+    <input type="datetime-local" id="sourceTime" />
+
+    <label for="fromZone">From Time Zone:</label>
+    <select id="fromZone">
+      <option value="Asia/Kolkata">🇮🇳 IST (India)</option>
+      <option value="UTC">🌐 UTC</option>
+      <option value="America/New_York">🇺🇸 EST (New York)</option>
+      <option value="Europe/London">🇬🇧 GMT (London)</option>
+      <option value="Asia/Tokyo">🇯🇵 JST (Tokyo)</option>
+    </select>
+
+    <label for="toZone">To Time Zone:</label>
+    <select id="toZone">
+      <option value="UTC">🌐 UTC</option>
+      <option value="Asia/Kolkata">🇮🇳 IST (India)</option>
+      <option value="America/New_York">🇺🇸 EST (New York)</option>
+      <option value="Europe/London">🇬🇧 GMT (London)</option>
+      <option value="Asia/Tokyo">🇯🇵 JST (Tokyo)</option>
+    </select>
+
+    <button onclick="convertTime()">Convert Time</button>
+    <div class="result" id="timeResult"></div>
+  </section>
+</div>
+<!-- ✅ Calorie Calculator Card -->
+<section class="calculator">
+  <h2>💪 Calorie Calculator</h2>
+
+  <label for="calorieAge">Age (years)</label>
+  <input type="number" id="calorieAge" placeholder="e.g., 25" min="10" max="100" />
+
+  <label for="calorieGender">Gender</label>
+  <select id="calorieGender">
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+
+  <label for="calorieHeight">Height (cm)</label>
+  <input type="number" id="calorieHeight" placeholder="e.g., 170" min="100" max="250" />
+
+  <label for="calorieWeight">Weight (kg)</label>
+  <input type="number" id="calorieWeight" placeholder="e.g., 65" min="30" max="200" />
+
+  <label for="calorieActivity">Activity Level</label>
+  <select id="calorieActivity">
+    <option value="1.2">Sedentary</option>
+    <option value="1.375">Lightly active</option>
+    <option value="1.55">Moderately active</option>
+    <option value="1.725">Very active</option>
+    <option value="1.9">Extra active</option>
+  </select>
+
+  <button onclick="calculateCalories()">Calculate</button>
+
+  <div class="result" id="calorieResult"></div>
+</section>
+
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
